@@ -17,7 +17,7 @@ usage() {
   echo -e "Usage: `basename $0` [OPTIONS]\tprogram to connect to a Dynawo container.
 
   where OPTIONS can be one of the following:
-    --name (-n) myname      container name to connect to (default: dynawo-ci)
+    --name (-n) myname      container name to connect to (default: dynawo-ci-ol8)
     --help (-h)             print this message.
 "
 }
@@ -36,7 +36,7 @@ connect_to_container() {
   fi
 }
 
-container_name=dynawo-ci
+container_name=dynawo-ci-ol8
 
 while (($#)); do
   case "$1" in

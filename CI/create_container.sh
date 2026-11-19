@@ -17,8 +17,8 @@ usage() {
   echo -e "Usage: `basename $0` [OPTIONS]\tprogram to create a Dynawo container.
 
   where OPTIONS can be one of the following:
-    --container-name (-n) mycontainer   container name created (default: dynawo-ci)
-    --image-name (-i) myimage           image name (default: dynawo-ci)
+    --container-name (-n) mycontainer   container name created (default: dynawo-ci-ol8)
+    --image-name (-i) myimage           image name (default: dynawo-ci-ol8)
     --help (-h)                         print this message.
 "
 }
@@ -40,8 +40,8 @@ create_container() {
   fi
 }
 
-container_name=dynawo-ci
-image_name=dynawo-ci
+container_name=dynawo-ci-ol8
+image_name=dynawo-ci-ol8
 
 while (($#)); do
   case "$1" in

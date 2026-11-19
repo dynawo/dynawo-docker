@@ -15,6 +15,8 @@ RUN dnf config-manager --set-enabled ol8_codeready_builder \
   gcc \
   gcc-c++ \
   gcc-gfortran \
+  clang \
+  llvm-devel \
   autoconf \
   automake \
   make \
@@ -52,6 +54,7 @@ RUN dnf config-manager --set-enabled ol8_codeready_builder \
   lapack \
 && curl -LO https://github.com/Kitware/CMake/releases/download/v3.12.0/cmake-3.12.0-Linux-x86_64.tar.gz \
 && tar xzf cmake-3.12.0-Linux-x86_64.tar.gz \
-&& rm -f cmake-3.12.0-Linux-x86_64.tar.gz
+&& rm -f cmake-3.12.0-Linux-x86_64.tar.gz \
+&& pip3 install --user psutil
 
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/cmake-3.12.0-Linux-x86_64/bin

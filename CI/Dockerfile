@@ -1,4 +1,4 @@
-# Copyright (c) 2015-2019, RTE (http://www.rte-france.com)
+# Copyright (c) 2015-2026, RTE (http://www.rte-france.com)
 # See AUTHORS.txt
 # All rights reserved.
 # This Source Code Form is subject to the terms of the Mozilla Public
@@ -7,11 +7,12 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 # This file is part of Dynawo, an hybrid C++/Modelica open source time domain simulation tool for power systems.
-FROM fedora:29 as builder
-LABEL maintainer Gautier Bureau "gautier.bureau@rte-france.com"
+FROM oraclelinux:8 as builder
+LABEL maintainer Florentine Rosiere "florentine.rosiere@rte-france.com"
 
-RUN dnf upgrade -y \
-&& dnf update -y \
+RUN dnf install -y oracle-epel-release-el8 \
+&& dnf config-manager --set-enabled ol8_codeready_builder \
+&& dnf upgrade -y \
 && dnf install -y \
   git \
   gcc \
@@ -26,36 +27,36 @@ RUN dnf upgrade -y \
   java-1.8.0-openjdk-devel \
   blas-devel \
   lapack-devel \
-  lpsolve-devel \
   expat-devel \
   glibc-devel \
   sqlite-devel \
   libarchive-devel \
   zlib-devel \
-  doxygen \
-  qt-devel \
+  libcurl-devel \
+  curl \
+  flex \
+  bison \
+  chrpath \
   gettext \
   patch \
   wget \
-  python-devel \
+  python3-devel \
+  python3-pip \
+  python3-lxml \
   ncurses-devel \
   readline-devel \
   unzip \
   perl-Digest-MD5 \
-  vim \
-  gcovr \
-  lcov \
-  python-pip \
-  python-psutil \
   boost-devel \
   gtest-devel \
   gmock-devel \
   xz \
+  tar \
   rsync \
-  python-lxml \
   cppzmq-devel \
 && dnf clean all \
-&& rm -rf /var/cache/dnf/*
+&& rm -rf /var/cache/dnf/* \
+&& pip3 install psutil
 
 RUN git clone https://github.com/dynawo/dynawo.git dynawo \
 && cd dynawo \
@@ -68,6 +69,7 @@ export DYNAWO_INSTALL_OPENMODELICA=/opt/OpenModelica/Install\n\
 export DYNAWO_LOCALE=en_GB\n\
 export DYNAWO_RESULTS_SHOW=false\n\
 export DYNAWO_BROWSER=xdg-open\n\
+export DYNAWO_PYTHON_COMMAND=python3\n\
 \n\
 export DYNAWO_NB_PROCESSORS_USED=2\n\
 \n\
@@ -89,52 +91,60 @@ $DYNAWO_HOME/util/envDynawo.sh $@' > myEnvDynawo.sh \
 
 CMD ["/bin/bash"]
 
-FROM fedora:29
-LABEL maintainer Gautier Bureau "gautier.bureau@rte-france.com"
+FROM oraclelinux:8
+LABEL maintainer Florentine Rosiere "florentine.rosiere@rte-france.com"
 
-RUN dnf upgrade -y \
-&& dnf update -y \
+RUN dnf install -y oracle-epel-release-el8 \
+&& dnf config-manager --set-enabled ol8_codeready_builder \
+&& dnf upgrade -y \
 && dnf install -y \
-  blas \
-  lapack \
-  lpsolve \
+  blas-devel \
+  lapack-devel \
   git \
   cmake \
   gcc \
   gcc-c++ \
   gcc-gfortran \
   make \
+  hwloc \
+  expat \
+  sqlite \
+  libcurl \
+  readline \
+  ncurses \
   libarchive-devel \
   gtest-devel \
   gmock-devel \
   patch \
   wget \
+  curl \
   boost-devel \
-  python \
-  python-lxml \
+  python3 \
+  python3-devel \
+  python3-pip \
+  python3-lxml \
   binutils \
-  python-psutil \
   autoconf \
   automake \
-  python-devel \
   zlib-devel \
   lcov \
-  gem \
+  rubygems \
   unzip \
-  gcovr \
+  xz \
+  tar \
   bash-completion \
   libtool \
   vim \
   gdb \
   mpich-devel \
+  environment-modules \
   gperftools-devel \
   doxygen \
-  doxygen-latex \
   rsync \
 && dnf clean all \
 && rm -rf /var/cache/dnf/* \
-&& pip install coverage
+&& pip3 install psutil coverage gcovr
 
 COPY --from=builder /opt/OpenModelica /opt/OpenModelica
 COPY --from=builder /opt/dynawo/3rParty /opt/dynawo/3rParty
-COPY --from=builder /opt/dynawo/3rParty /opt/dynawo/3rPartyRelease
+COPY --from=builder /opt/dynawo/3rPartyRelease /opt/dynawo/3rPartyRelease

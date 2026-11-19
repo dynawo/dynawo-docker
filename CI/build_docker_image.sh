@@ -17,7 +17,7 @@ usage() {
   echo -e "Usage: `basename $0` [OPTIONS]\tprogram to create a Dynawo image.
 
   where OPTIONS can be one of the following:
-    --name (-n) myname      image name created (default: dynawo-ci)
+    --name (-n) myname      image name created (default: dynawo-ci-ol8)
     --help (-h)             print this message.
 "
 }
@@ -31,7 +31,7 @@ build_image() {
   fi
 }
 
-image_name=dynawo-ci
+image_name=dynawo-ci-ol8
 
 while (($#)); do
   case "$1" in
