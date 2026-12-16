@@ -13,6 +13,9 @@ LABEL maintainer Gautier Bureau "gautier.bureau@rte-france.com"
 ENV TZ=Europe/Paris \
 DEBIAN_FRONTEND=noninteractive
 
+# No libboost-all-dev, libarchive-dev or clang (clang pulls libxml2-dev through llvm-14-dev): their system libraries
+# would be found by the 3rd parties and bundled in the distribution, and they depend on ICU 70, missing on newer distributions.
+# Dynawo's 3rd parties build their own Boost, libarchive and libxml2 without ICU.
 RUN apt update \
 && apt upgrade -y -q \
 && apt install -y git \
@@ -29,7 +32,6 @@ RUN apt update \
   openjdk-8-jdk \
   libblas-dev \
   liblpsolve55-dev \
-  libarchive-dev \
   doxygen \
   doxygen-latex \
   liblapack-dev \
@@ -38,7 +40,6 @@ RUN apt update \
   zlib1g-dev \
   gettext \
   patch \
-  clang \
   python3-pip \
   libncurses5-dev \
   libreadline-dev \
@@ -46,7 +47,6 @@ RUN apt update \
   unzip \
   gcovr \
   lcov \
-  libboost-all-dev \
   lsb-release \
   libxml2-utils \
   python3-lxml \

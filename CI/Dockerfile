@@ -58,7 +58,10 @@ RUN dnf install -y oracle-epel-release-el8 \
 && rm -rf /var/cache/dnf/* \
 && pip3 install psutil
 
-RUN git clone https://github.com/dynawo/dynawo.git dynawo \
+# Dynawo branch used to build OpenModelica and the 3rd parties (docker build --build-arg DYNAWO_BRANCH=<branch>)
+ARG DYNAWO_BRANCH=master
+
+RUN git clone -b ${DYNAWO_BRANCH} https://github.com/dynawo/dynawo.git dynawo \
 && cd dynawo \
 && echo $'#!/bin/bash \n\
 export DYNAWO_HOME=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)\n\
